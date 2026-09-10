@@ -338,20 +338,47 @@ function nodeListMapper(nodeConfig: PossibleNodeConfigType) {
         return null
       }
 
+      // Istanbul ignore next
+      if (nodeConfig.shadowTls && !clashConfig.enableShadowTls) {
+        logger.warn(
+          `尚未开启 Clash 的 shadow-tls 支持，节点 ${nodeConfig.nodeName} 将被忽略。如需开启，请在配置文件中设置 clashConfig.enableShadowTls 为 true。`,
+        )
+        return null
+      }
+
+      // Istanbul ignore next
+      if (nodeConfig.shadowTls && nodeConfig.obfs) {
+        logger.warn(
+          `Clash 不支持同时开启 shadow-tls 和 obfs，节点 ${nodeConfig.nodeName} 将被忽略。`,
+        )
+        return null
+      }
+
       return {
         type: 'snell',
         name: nodeConfig.nodeName,
         server: nodeConfig.hostname,
         port: nodeConfig.port,
         psk: nodeConfig.psk,
-        'obfs-opts': {
-          mode: nodeConfig.obfs,
-          ...(nodeConfig.obfsHost
-            ? {
-                host: nodeConfig.obfsHost,
-              }
-            : null),
-        },
+        'obfs-opts': nodeConfig.shadowTls
+          ? {
+              mode: 'shadow-tls',
+              host: nodeConfig.shadowTls.sni,
+              password: nodeConfig.shadowTls.password,
+              ...(nodeConfig.shadowTls.version
+                ? {
+                    version: nodeConfig.shadowTls.version,
+                  }
+                : null),
+            }
+          : {
+              mode: nodeConfig.obfs,
+              ...(nodeConfig.obfsHost
+                ? {
+                    host: nodeConfig.obfsHost,
+                  }
+                : null),
+            },
         ...(nodeConfig.version
           ? {
               version: nodeConfig.version,
