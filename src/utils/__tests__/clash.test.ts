@@ -775,6 +775,118 @@ test('getClashNodes', async (t) => {
     [],
   )
 
+  // snell + shadow-tls
+  t.deepEqual(
+    clash.getClashNodes([
+      {
+        nodeName: 'snell',
+        type: NodeTypeEnum.Snell,
+        hostname: '1.1.1.1',
+        port: 443,
+        psk: 'psk',
+        version: 5,
+        shadowTls: {
+          password: 'shadow-tls-password',
+          sni: 'gateway.icloud.com',
+          version: 3,
+        },
+        clashConfig: {
+          enableShadowTls: true,
+        },
+      },
+    ]),
+    [
+      {
+        name: 'snell',
+        type: 'snell',
+        server: '1.1.1.1',
+        port: 443,
+        psk: 'psk',
+        'obfs-opts': {
+          mode: 'shadow-tls',
+          host: 'gateway.icloud.com',
+          password: 'shadow-tls-password',
+          version: 3,
+        },
+        version: 5,
+      },
+    ],
+  )
+
+  // shadow-tls 未指定 version 时不输出该字段
+  t.deepEqual(
+    clash.getClashNodes([
+      {
+        nodeName: 'snell',
+        type: NodeTypeEnum.Snell,
+        hostname: '1.1.1.1',
+        port: 443,
+        psk: 'psk',
+        shadowTls: {
+          password: 'shadow-tls-password',
+          sni: 'gateway.icloud.com',
+        },
+        clashConfig: {
+          enableShadowTls: true,
+        },
+      },
+    ]),
+    [
+      {
+        name: 'snell',
+        type: 'snell',
+        server: '1.1.1.1',
+        port: 443,
+        psk: 'psk',
+        'obfs-opts': {
+          mode: 'shadow-tls',
+          host: 'gateway.icloud.com',
+          password: 'shadow-tls-password',
+        },
+      },
+    ],
+  )
+
+  // 未开启 enableShadowTls 时节点被忽略
+  t.deepEqual(
+    clash.getClashNodes([
+      {
+        nodeName: 'snell',
+        type: NodeTypeEnum.Snell,
+        hostname: '1.1.1.1',
+        port: 443,
+        psk: 'psk',
+        shadowTls: {
+          password: 'shadow-tls-password',
+          sni: 'gateway.icloud.com',
+        },
+      },
+    ]),
+    [],
+  )
+
+  // shadow-tls 与 obfs 不能同时开启
+  t.deepEqual(
+    clash.getClashNodes([
+      {
+        nodeName: 'snell',
+        type: NodeTypeEnum.Snell,
+        hostname: '1.1.1.1',
+        port: 443,
+        psk: 'psk',
+        obfs: 'tls',
+        shadowTls: {
+          password: 'shadow-tls-password',
+          sni: 'gateway.icloud.com',
+        },
+        clashConfig: {
+          enableShadowTls: true,
+        },
+      },
+    ]),
+    [],
+  )
+
   t.deepEqual(
     clash.getClashNodes([
       {
