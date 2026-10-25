@@ -24,6 +24,7 @@ import {
   TailscaleNodeConfigValidator,
   MasqueNodeConfigValidator,
   TrustTunnelNodeConfigValidator,
+  SshNodeConfigValidator,
 } from './validators'
 
 import type { Provider, GetNodeListParams } from './provider'
@@ -45,6 +46,7 @@ export enum NodeTypeEnum {
   Tailscale = 'tailscale',
   Masque = 'masque',
   TrustTunnel = 'trust-tunnel',
+  SSH = 'ssh',
 }
 
 export enum SupportProviderEnum {
@@ -247,6 +249,11 @@ export type TrustTunnelNodeConfig = z.infer<
 > &
   SurgioInternals
 
+export type SshNodeConfigInput = z.input<typeof SshNodeConfigValidator>
+
+export type SshNodeConfig = z.infer<typeof SshNodeConfigValidator> &
+  SurgioInternals
+
 export interface SurgioInternals {
   provider?: Provider
 }
@@ -284,6 +291,7 @@ export type PossibleNodeConfigType =
   | TailscaleNodeConfig
   | MasqueNodeConfig
   | TrustTunnelNodeConfig
+  | SshNodeConfig
 
 export type PossibleProviderConfigType =
   | BlackSSLProviderConfig

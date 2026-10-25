@@ -24,6 +24,7 @@ import {
   TailscaleNodeConfigValidator,
   MasqueNodeConfigValidator,
   TrustTunnelNodeConfigValidator,
+  SshNodeConfigValidator,
 } from '../validators'
 
 import Provider from './Provider'
@@ -154,6 +155,9 @@ export default class CustomProvider extends Provider {
 
             case NodeTypeEnum.Masque:
               return MasqueNodeConfigValidator.parse(nodeWithDefaults)
+
+            case NodeTypeEnum.SSH:
+              return SshNodeConfigValidator.parse(nodeWithDefaults)
 
             case NodeTypeEnum.TrustTunnel:
               return TrustTunnelNodeConfigValidator.parse(nodeWithDefaults)

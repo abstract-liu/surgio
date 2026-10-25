@@ -424,6 +424,22 @@ function nodeListMapper(
       ]
     }
 
+    case NodeTypeEnum.SSH: {
+      const result = [
+        'ssh',
+        nodeConfig.hostname,
+        nodeConfig.port,
+        ...pickAndFormatStringList(nodeConfig, ['username', 'privateKey'], {
+          keyFormat: 'kebabCase',
+        }),
+      ]
+
+      return [
+        nodeConfig.nodeName,
+        [nodeConfig.nodeName, result.join(', ')].join(' = '),
+      ]
+    }
+
     case NodeTypeEnum.Socks5: {
       const result = [
         nodeConfig.tls === true ? 'socks5-tls' : 'socks5',

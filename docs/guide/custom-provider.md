@@ -438,6 +438,22 @@ Vless 节点遵循和 Vmess 类似的配置规则，除了以下几个差异：
 }
 ```
 
+### SSH（仅 Surge）
+
+支持使用 Surge 中配置的私钥名称连接 SSH 节点。其他客户端输出会自动省略该节点。
+
+```js
+{
+  type: 'ssh',
+  nodeName: 'DevBox',
+  hostname: 'fd00::1',
+  port: 22,
+  username: 'user',
+  privateKey: 'surge_key', // Surge [Keystore] 中的私钥名称
+  underlyingProxy: 'devProxy',
+}
+```
+
 ### Socks5
 
 ```json5
