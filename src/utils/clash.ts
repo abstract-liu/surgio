@@ -356,6 +356,9 @@ function nodeListMapper(nodeConfig: PossibleNodeConfigType) {
 
       return {
         type: 'snell',
+        ...(typeof nodeConfig.reuse === 'boolean'
+          ? { reuse: nodeConfig.reuse }
+          : null),
         name: nodeConfig.nodeName,
         server: nodeConfig.hostname,
         port: nodeConfig.port,

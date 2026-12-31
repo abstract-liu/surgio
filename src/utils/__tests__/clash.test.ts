@@ -1795,3 +1795,25 @@ test('getClashNodes - HTTP/HTTPS with headers', async (t) => {
     ],
   )
 })
+
+for (const reuse of [true, false, undefined]) {
+  test(`Snell preserves reuse=${reuse}`, (t) => {
+    const [node] = clash.getClashNodes([
+      {
+        nodeName: 'snell',
+        type: NodeTypeEnum.Snell,
+        hostname: 'example.com',
+        port: 443,
+        psk: 'psk',
+        version: 4,
+        reuse,
+      },
+    ])
+
+    if (reuse === undefined) {
+      t.false(Object.prototype.hasOwnProperty.call(node, 'reuse'))
+    } else {
+      t.is(node.reuse, reuse)
+    }
+  })
+}
